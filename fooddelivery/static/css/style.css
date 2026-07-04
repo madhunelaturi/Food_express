@@ -1,0 +1,105 @@
+:root {
+    --brand-dark: #1f2430;
+    --brand-orange: #ff7a1a;
+}
+
+body {
+    background-color: #f7f7fb;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.navbar {
+    background-color: var(--brand-dark) !important;
+}
+
+.hero {
+    background: linear-gradient(135deg, var(--brand-orange), #ff4d4d);
+}
+
+.restaurant-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12) !important;
+}
+
+.menu-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+}
+
+.veg-dot, .nonveg-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 4px;
+}
+
+.veg-dot { background-color: #2e7d32; }
+.nonveg-dot { background-color: #c62828; }
+
+.status-badge {
+    font-size: 0.75rem;
+    padding: 6px 10px;
+}
+
+.status-pending { background-color: #6c757d; }
+.status-confirmed { background-color: #0d6efd; }
+.status-preparing { background-color: #fd7e14; }
+.status-out_for_delivery { background-color: #6610f2; }
+.status-delivered { background-color: #198754; }
+.status-cancelled { background-color: #dc3545; }
+
+/* Order tracker */
+.tracker {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+
+.tracker::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #e0e0e0;
+    z-index: 0;
+}
+
+.tracker-step {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    flex: 1;
+}
+
+.tracker-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    margin: 0 auto 8px;
+    border: 3px solid #f7f7fb;
+}
+
+.tracker-step.active .tracker-dot {
+    background: var(--brand-orange);
+}
+
+.tracker-label {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.tracker-step.active .tracker-label {
+    color: var(--brand-dark);
+    font-weight: 600;
+}

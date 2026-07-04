@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Login — FoodExpress{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="fw-bold mb-4 text-center">Welcome back</h3>
+                <form method="post">
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        {{ form.username.errors }}
+                        <input type="text" name="username" class="form-control" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        {{ form.password.errors }}
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100 fw-semibold">Login</button>
+                </form>
+                <p class="text-center text-muted mt-3 mb-0">
+                    No account? <a href="{% url 'accounts:register' %}">Sign up</a>
+                </p>
+                <hr>
+                <p class="small text-muted text-center mb-0">
+                    {% comment %} Demo: <code>demo</code> / <code>demo12345</code><br>
+                    Admin: <code>admin</code> / <code>admin12345</code> {% endcomment %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

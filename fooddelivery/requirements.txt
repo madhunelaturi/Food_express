@@ -1,0 +1,5 @@
+Django>=5.0,<6.0
+
+# Uncomment if you switch DATABASES in settings.py to PostgreSQL or MySQL:
+# psycopg2-binary>=2.9
+# mysqlclient>=2.2
